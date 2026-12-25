@@ -21,11 +21,11 @@ const baseSettings: AISettings = {
 
 describe('getModelDefinition', () => {
 	it('finds model in DEFAULT_AI_MODELS', () => {
-		const result = getModelDefinition('openai', 'gpt-4o-mini', baseSettings);
+		const result = getModelDefinition('openai', 'gpt-6-luna', baseSettings);
 
 		expect(result).toBeDefined();
 		expect(result?.provider).toBe('openai');
-		expect(result?.model).toBe('gpt-4o-mini');
+		expect(result?.model).toBe('gpt-6-luna');
 	});
 
 	it('returns undefined for unknown model', () => {
@@ -50,7 +50,7 @@ describe('getModelDefinition', () => {
 
 describe('getProviderOptions', () => {
 	it('returns reasoning options for OpenAI reasoning model', () => {
-		const result = getProviderOptions('openai', 'gpt-5', baseSettings);
+		const result = getProviderOptions('openai', 'gpt-6-luna', baseSettings);
 
 		expect(result).toEqual({
 			openai: {
