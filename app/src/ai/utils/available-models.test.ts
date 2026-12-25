@@ -23,13 +23,13 @@ function createSettings(overrides: Record<string, unknown> = {}): AIModelSetting
 describe('available-models', () => {
 	test('returns only enabled and allowed standard models', () => {
 		const settings = createSettings({
-			ai_openai_allowed_models: ['gpt-5', 'gpt-5-nano'],
+			ai_openai_allowed_models: ['gpt-6.1-sol', 'gpt-6-luna'],
 			ai_anthropic_allowed_models: ['claude-sonnet-4-5'],
 		});
 
 		const models = getAvailableModels(settings, ['openai']);
 
-		expect(models.map((model) => getModelKey(model))).toEqual(['openai:gpt-5-nano', 'openai:gpt-5']);
+		expect(models.map((model) => getModelKey(model))).toEqual(['openai:gpt-6-luna', 'openai:gpt-6.1-sol']);
 	});
 
 	test('falls back to default allowed models when the setting is null, but not when empty', () => {
